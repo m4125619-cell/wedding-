@@ -1,0 +1,422 @@
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوة زفاف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #a94a6c;
+    --rose-deep: #8f3a5a;
+    --rose-soft: #d98aa6;
+    --paper: #fffafb;
+    --gold: #d9b36a;
+    --display: "Aref Ruqaa", "Amiri", serif;
+    --body: "Amiri", serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh;
+    background: linear-gradient(165deg, #b95c7b 0%, #cf7f9a 55%, #e3aabd 100%) fixed;
+    font-family: var(--body);
+    color: var(--rose);
+    padding: calc(env(safe-area-inset-top, 0px) + 28px) 18px calc(env(safe-area-inset-bottom, 0px) + 28px);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .card {
+    position: relative; overflow: hidden;
+    width: min(100%, 400px); min-height: 520px;
+    background: var(--paper); border-radius: 14px;
+    box-shadow: 0 30px 60px -20px rgba(90, 25, 55, .55);
+    text-align: center;
+  }
+  .lotus { position: absolute; width: 150px; height: 150px; pointer-events: none; }
+  .lotus.tl { top: -22px; left: -34px; transform: rotate(-20deg); }
+  .lotus.br { bottom: -22px; right: -34px; transform: rotate(160deg); }
+
+  .view { position: relative; padding: 52px 30px 70px; transition: opacity .45s ease, transform .45s ease; }
+  .view.out { opacity: 0; transform: translateY(-10px); }
+  .view.pre { opacity: 0; transform: translateY(12px); }
+  .view:focus { outline: none; }
+
+  .heart {
+    width: 78px; height: 78px; border-radius: 50%; margin: 0 auto 26px;
+    background: linear-gradient(145deg, #c9638a, #a94a6c);
+    box-shadow: 0 10px 28px rgba(169, 74, 108, .4);
+    display: grid; place-items: center;
+  }
+  .heart svg { width: 34px; height: 34px; fill: #fff; }
+
+  .names { font-family: var(--display); font-weight: 700; line-height: 1.5; margin-bottom: 6px; }
+  .names .n { display: block; font-size: 2.5rem; }
+  .names .and { display: block; font-size: 1.4rem; color: var(--rose-soft); line-height: 1.2; }
+
+  .divider { display: flex; align-items: center; gap: 12px; margin: 18px auto 20px; width: 80%; }
+  .divider i { flex: 1; height: 1px; background: var(--rose-soft); opacity: .7; }
+  .divider svg { width: 14px; height: 14px; fill: var(--rose-soft); }
+
+  .date { font-size: 1.55rem; margin-bottom: 18px; }
+  .lead { font-size: 1.3rem; margin-bottom: 26px; }
+
+  .btn {
+    position: relative; overflow: hidden; display: inline-block; cursor: pointer;
+    min-width: 170px; padding: 12px 34px; border: 0; border-radius: 999px;
+    background: linear-gradient(145deg, #c9638a, #a94a6c); color: #fff;
+    font: 700 1.2rem var(--body); text-decoration: none;
+    box-shadow: 0 10px 22px rgba(169, 74, 108, .35);
+  }
+  .btn::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+    animation: shine 2.8s ease-in-out infinite;
+  }
+  @keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  .btn:focus-visible { outline: 3px solid var(--rose-soft); outline-offset: 3px; }
+  .btn.ghost { background: transparent; color: var(--rose); border: 1.5px solid var(--rose-soft); box-shadow: none; }
+  .btn.ghost::after { display: none; }
+
+  /* داخل الدعوة */
+  .inside .names .n { font-size: 2.2rem; }
+  .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 6px 0 24px; }
+  .countdown div { border-top: 1.5px solid var(--rose-soft); padding-top: 6px; }
+  .countdown b { display: block; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+  .countdown span { font-size: .95rem; opacity: .85; }
+  #done { display: none; font-family: var(--display); font-size: 1.5rem; margin-bottom: 24px; }
+  dl { display: grid; gap: 16px; margin-bottom: 26px; }
+  dt { font-size: .95rem; opacity: .8; }
+  dd { font-size: 1.35rem; font-weight: 700; }
+  dd small { display: block; font-size: 1rem; font-weight: 400; opacity: .85; }
+  .actions { display: grid; gap: 12px; justify-items: center; }
+  .actions .btn { width: 100%; max-width: 280px; }
+  .footer { margin-top: 26px; font-size: 1.1rem; opacity: .85; }
+
+  .big-date { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0 2px; }
+  .big-date .num { font-family: var(--display); font-size: 3.4rem; line-height: 1.1; }
+  .big-date .wd, .big-date .mo { font-size: 1.3rem; }
+  .big-date .sep { width: 1.5px; height: 44px; background: var(--rose-soft); }
+  .year { font-size: 1.5rem; margin-bottom: 14px; }
+  .times { display: flex; justify-content: center; gap: 36px; margin: 10px 0 8px; }
+  .times small { display: block; font-size: 1rem; opacity: .8; }
+  .times b { font-size: 1.35rem; }
+  .sec { font-family: var(--display); font-size: 1.7rem; margin: 36px 0 14px; }
+  .calframe { position: relative; border: 2px solid var(--gold); border-radius: 30px 12px 30px 12px; padding: 26px 10px 22px; margin: 34px 0 20px; }
+  .orn { position: absolute; left: 50%; width: 110px; height: 30px; background: var(--paper); padding: 0 8px; transform: translateX(-50%); }
+  .orn.top { top: -16px; }
+  .orn.bot { bottom: -16px; transform: translateX(-50%) rotate(180deg); }
+  .calTitle { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 2px; }
+  .cal .h { font-size: .8rem; opacity: .75; padding-bottom: 6px; border-bottom: 1.5px solid var(--rose); margin-bottom: 6px; }
+  .cal .d { height: 36px; display: grid; place-items: center; font-size: 1.05rem; }
+  .cal .d.on { color: #fff; font-weight: 700; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23a94a6c' d='M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.6 4.5c2 0 3.7 1.1 5.4 3.2 1.7-2.1 3.4-3.2 5.4-3.2 3.600 0 5.700 3.800 4.200 7.300C19.500 16.400 12 21 12 21z'/%3E%3C/svg%3E") center / 38px no-repeat; }
+  .linkbtn { background: none; border: 0; border-bottom: 1.5px solid var(--rose); padding: 0 2px; font: inherit; font-size: 1.15rem; color: var(--rose); cursor: pointer; margin-bottom: 22px; }
+  .linkbtn:focus-visible { outline: 3px solid var(--rose-soft); outline-offset: 3px; }
+  .addr b { display: block; font-size: 1.35rem; }
+  .addr small { display: block; font-size: 1rem; opacity: .85; margin-bottom: 14px; }
+  .map { width: 100%; height: 240px; border: 0; border-radius: 16px; margin-bottom: 14px; }
+  .flourish { display: block; width: 190px; height: 52px; margin: 30px auto 0; }
+  .wform { display: grid; gap: 12px; }
+  .wform label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .wform input, .wform textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--rose-soft); border-radius: 14px; background: transparent; font: inherit; font-size: 1.1rem; color: var(--rose); }
+  .wform textarea { min-height: 110px; resize: vertical; }
+  .wform input::placeholder, .wform textarea::placeholder { color: var(--rose); opacity: .55; }
+  .wform input:focus-visible, .wform textarea:focus-visible { outline: 3px solid var(--rose-soft); outline-offset: 2px; }
+  .wform .btn { justify-self: center; border: 0; }
+  .thanks { margin-top: 14px; padding: 12px; border: 1.5px solid var(--rose-soft); border-radius: 12px; background: #fbe9ef; }
+  .wishes { display: grid; gap: 12px; margin-top: 18px; text-align: start; }
+  .wish { border: 1.5px solid #ecc6d3; border-radius: 14px; padding: 12px 14px; }
+  .wish header { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .wish b { font-size: 1.15rem; }
+  .wish time { font-size: .85rem; opacity: .7; }
+  .wish p { margin-top: 4px; color: var(--rose-deep); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .view { transition: none; }
+    .btn::after { animation: none; display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- تعريف الوردة (اللوتس) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="petal" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e57fa3"/>
+      <stop offset="1" stop-color="#fbdce6"/>
+    </linearGradient>
+    <symbol id="lotus" viewBox="0 0 200 200">
+      <g fill="url(#petal)" stroke="#d9b36a" stroke-width="1.4" stroke-linejoin="round">
+        <path d="M100 190 C48 170 30 110 52 62 C80 90 96 130 100 190Z" transform="rotate(-24 100 190)"/>
+        <path d="M100 190 C152 170 170 110 148 62 C120 90 104 130 100 190Z" transform="rotate(24 100 190)"/>
+        <path d="M100 190 C52 165 42 105 70 48 C94 84 104 132 100 190Z" transform="rotate(-8 100 190)"/>
+        <path d="M100 190 C148 165 158 105 130 48 C106 84 96 132 100 190Z" transform="rotate(8 100 190)"/>
+        <path d="M100 190 C62 150 62 90 100 30 C138 90 138 150 100 190Z"/>
+      </g>
+      <ellipse cx="100" cy="150" rx="15" ry="22" fill="#e7c477" stroke="#c9a04f" stroke-width="1"/>
+    </symbol>
+    <symbol id="fleuron" viewBox="0 0 120 34">
+      <path d="M6 24 C22 4 46 6 60 22 C74 6 98 4 114 24 C98 16 78 18 60 32 C42 18 22 16 6 24Z" fill="#d9b36a"/>
+      <circle cx="60" cy="10" r="3.5" fill="#d9b36a"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="card" id="card">
+  <svg class="lotus tl" aria-hidden="true"><use href="#lotus"/></svg>
+  <svg class="lotus br" aria-hidden="true"><use href="#lotus"/></svg>
+
+  <!-- الغلاف -->
+  <section class="view" id="cover">
+    <div class="heart" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.6 4.5c2 0 3.7 1.1 5.4 3.2 1.7-2.100 3.400-3.200 5.400-3.200 3.600 0 5.700 3.800 4.200 7.300C19.500 16.400 12 21 12 21z"/></svg>
+    </div>
+    <h1 class="names">
+      <span class="n" id="groom"></span>
+      <span class="and">و</span>
+      <span class="n" id="bride"></span>
+    </h1>
+    <div class="divider" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.6 4.5c2 0 3.700 1.100 5.400 3.200 1.700-2.100 3.400-3.200 5.400-3.200 3.600 0 5.700 3.800 4.200 7.300C19.500 16.400 12 21 12 21z"/></svg><i></i></div>
+    <p class="date" id="coverDate"></p>
+    <p class="lead" id="lead"></p>
+    <button class="btn" id="open" type="button">افتح الدعوة</button>
+  </section>
+
+  <!-- داخل الدعوة -->
+  <section class="view inside pre" id="inside" tabindex="-1" hidden>
+    <p class="lead" id="lead2"></p>
+    <h2 class="names">
+      <span class="n" id="groom2"></span>
+      <span class="and">و</span>
+      <span class="n" id="bride2"></span>
+    </h2>
+    <div class="divider" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.3 3 4.5 6.6 4.5c2 0 3.700 1.100 5.400 3.200 1.700-2.100 3.400-3.200 5.400-3.200 3.600 0 5.700 3.800 4.200 7.300C19.500 16.400 12 21 12 21z"/></svg><i></i></div>
+
+    <div class="big-date" aria-label="موعد الفرح">
+      <span class="wd" id="wd"></span><span class="sep"></span><span class="num" id="dayNum"></span><span class="sep"></span><span class="mo" id="mo"></span>
+    </div>
+    <p class="year" id="year"></p>
+    <div class="times" id="times"></div>
+
+    <h3 class="sec">العد التنازلي</h3>
+    <div class="countdown" id="countdown" aria-label="العد التنازلي">
+      <div><b id="d">0</b><span>يوم</span></div>
+      <div><b id="h">0</b><span>ساعة</span></div>
+      <div><b id="m">0</b><span>دقيقة</span></div>
+      <div><b id="s">0</b><span>ثانية</span></div>
+    </div>
+    <p id="done">ألف مبروك! الفرح النهارده</p>
+
+    <div class="calframe">
+      <svg class="orn top" aria-hidden="true"><use href="#fleuron"/></svg>
+      <p class="calTitle" id="calTitle"></p>
+      <div class="cal" id="cal"></div>
+      <svg class="orn bot" aria-hidden="true"><use href="#fleuron"/></svg>
+    </div>
+    <button class="linkbtn" id="addCal" type="button">أضف للتقويم</button>
+
+    <div class="actions" style="display:none">
+      <a class="btn" id="rsvp" href="#" target="_blank" rel="noopener">تأكيد الحضور</a>
+    </div>
+
+    <h3 class="sec">مكان الفرح</h3>
+    <p class="addr"><b id="venue"></b><small id="address"></small></p>
+    <iframe class="map" id="mapFrame" title="خريطة المكان" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <a class="btn ghost" id="map" href="#" target="_blank" rel="noopener">افتح في الخرائط</a>
+
+    <svg class="flourish" aria-hidden="true"><use href="#fleuron"/></svg>
+
+    <h3 class="sec">اكتب تهنئتك</h3>
+    <form class="wform" id="wishForm">
+      <label for="wName">اسمك</label>
+      <input id="wName" name="name" placeholder="اسمك" maxlength="40" required>
+      <label for="wText">تهنئتك</label>
+      <textarea id="wText" name="wish" placeholder="اكتب تهنئتك هنا" maxlength="500" required></textarea>
+      <button class="btn" type="submit">ابعت التهنئة</button>
+    </form>
+    <p class="thanks" id="thanks" role="status" hidden>شكراً! تهنئتك اتحفظت.</p>
+    <div class="wishes" id="wishes"></div>
+
+    <p class="footer" id="footer"></p>
+  </section>
+</main>
+
+<script>
+  /* ====== عدّل البيانات دي بس ====== */
+  const CONFIG = {
+    groom: "اسم العريس",
+    bride: "اسم العروسة",
+    lead: "يتشرفان بدعوتكم لحضور حفل زفافهما",
+    dateTime: "2027-01-15T20:00:00+02:00",   // التاريخ والساعة بتوقيت القاهرة
+    schedule: [                               // المواعيد اللي بتظهر تحت التاريخ
+      { label: "الاستقبال", time: "7:00 م" },
+      { label: "الحفل", time: "8:00 م" }
+    ],
+    venue: "اسم القاعة أو الفندق",
+    address: "المنطقة، المدينة",
+    mapUrl: "https://maps.google.com/?q=",    // لينك الموقع من جوجل ماب (للزرار)
+    mapQuery: "اسم القاعة، المنطقة، المدينة", // نص البحث للخريطة المدمجة
+    whatsapp: "201000000000",                // رقم واتساب بالكود الدولي من غير +
+    rsvpMessage: "السلام عليكم، أنا إن شاء الله هحضر الفرح",
+    footer: "ننتظركم بكل حب",
+    supabaseUrl: "",   // لينك مشروع Supabase (Project URL)
+    supabaseKey: ""    // المفتاح العام (anon public key)
+  };
+  /* ================================= */
+
+  const $ = id => document.getElementById(id);
+  const when = new Date(CONFIG.dateTime);
+  const fmt = (opts) => new Intl.DateTimeFormat("ar-EG", { ...opts, timeZone: "Africa/Cairo" }).format(when);
+  const nf = new Intl.NumberFormat("ar-EG");
+
+  ["groom", "bride"].forEach(k => { $(k).textContent = CONFIG[k]; $(k + "2").textContent = CONFIG[k]; });
+  $("lead").textContent = $("lead2").textContent = CONFIG.lead;
+  $("coverDate").textContent = fmt({ day: "numeric", month: "long", year: "numeric" });
+  document.title = "دعوة زفاف " + CONFIG.groom + " و" + CONFIG.bride;
+
+  $("wd").textContent = fmt({ weekday: "long" });
+  $("dayNum").textContent = nf.format(+new Intl.DateTimeFormat("en-US", { day: "numeric", timeZone: "Africa/Cairo" }).format(when));
+  $("mo").textContent = fmt({ month: "long" });
+  $("year").textContent = fmt({ year: "numeric" });
+  CONFIG.schedule.forEach(it => {
+    const d = document.createElement("div");
+    const s = document.createElement("small"); s.textContent = it.label;
+    const b = document.createElement("b"); b.textContent = it.time;
+    d.append(s, b); $("times").append(d);
+  });
+
+  $("venue").textContent = CONFIG.venue;
+  $("address").textContent = CONFIG.address;
+  $("footer").textContent = CONFIG.footer;
+  $("map").href = CONFIG.mapUrl;
+  $("mapFrame").src = "https://maps.google.com/maps?q=" + encodeURIComponent(CONFIG.mapQuery) + "&output=embed";
+  $("rsvp").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(CONFIG.rsvpMessage);
+
+  function tick() {
+    const diff = when - Date.now();
+    if (diff <= 0) { $("countdown").style.display = "none"; $("done").style.display = "block"; return; }
+    const s = Math.floor(diff / 1000);
+    $("d").textContent = nf.format(Math.floor(s / 86400));
+    $("h").textContent = nf.format(Math.floor(s % 86400 / 3600));
+    $("m").textContent = nf.format(Math.floor(s % 3600 / 60));
+    $("s").textContent = nf.format(s % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* التقويم (الأسبوع بيبدأ من السبت) */
+  (function buildCalendar() {
+    const P = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: "Africa/Cairo", year: "numeric", month: "numeric", day: "numeric" })
+      .formatToParts(when).forEach(p => { if (p.type !== "literal") P[p.type] = +p.value; });
+    const days = new Date(Date.UTC(P.year, P.month, 0)).getUTCDate();
+    const offset = (new Date(Date.UTC(P.year, P.month - 1, 1)).getUTCDay() + 1) % 7;
+    $("calTitle").textContent = fmt({ month: "long", year: "numeric" });
+    const cal = $("cal");
+    ["سبت", "أحد", "اثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة"].forEach(n => {
+      const e = document.createElement("div"); e.className = "h"; e.textContent = n; cal.append(e);
+    });
+    for (let i = 0; i < offset; i++) cal.append(document.createElement("div"));
+    for (let d = 1; d <= days; d++) {
+      const e = document.createElement("div");
+      e.className = "d" + (d === P.day ? " on" : "");
+      e.textContent = nf.format(d);
+      cal.append(e);
+    }
+  })();
+
+  /* أضف للتقويم (ملف .ics) */
+  $("addCal").addEventListener("click", () => {
+    const z = d => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+    const end = new Date(when.getTime() + 4 * 3600e3);
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",
+      "DTSTART:" + z(when), "DTEND:" + z(end),
+      "SUMMARY:" + "زفاف " + CONFIG.groom + " و" + CONFIG.bride,
+      "LOCATION:" + CONFIG.venue + " - " + CONFIG.address,
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "wedding.ics";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  /* التهاني: بتتحفظ في Supabase لو حطيت supabaseUrl و supabaseKey فوق،
+     ولو سيبتهم فاضيين بتتحفظ في متصفح الزائر بس. */
+  const DB = { url: CONFIG.supabaseUrl.replace(/\/$/, ""), key: CONFIG.supabaseKey };
+  const useDB = !!(DB.url && DB.key);
+  const dbHeaders = { apikey: DB.key, Authorization: "Bearer " + DB.key };
+  const WKEY = "wishes:" + location.pathname;
+
+  function localLoad() {
+    try { return JSON.parse(localStorage.getItem(WKEY)) || []; } catch (e) { return []; }
+  }
+  async function loadWishes() {
+    if (!useDB) return localLoad();
+    try {
+      const r = await fetch(DB.url + "/rest/v1/wishes?select=name,message,created_at&order=created_at.desc&limit=100", { headers: dbHeaders });
+      if (!r.ok) throw new Error(r.status);
+      return await r.json();
+    } catch (e) { return localLoad(); }
+  }
+  async function saveWish(w) {
+    if (!useDB) {
+      const list = [{ ...w, created_at: new Date().toISOString() }, ...localLoad()];
+      try { localStorage.setItem(WKEY, JSON.stringify(list)); } catch (e) {}
+      return;
+    }
+    const r = await fetch(DB.url + "/rest/v1/wishes", {
+      method: "POST",
+      headers: { ...dbHeaders, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(w)
+    });
+    if (!r.ok) throw new Error(r.status);
+  }
+  function renderWishes(list) {
+    const box = $("wishes");
+    box.replaceChildren();
+    list.forEach(w => {
+      const card = document.createElement("article"); card.className = "wish";
+      const head = document.createElement("header");
+      const n = document.createElement("b"); n.textContent = w.name;
+      const t = document.createElement("time");
+      t.textContent = new Intl.DateTimeFormat("ar-EG", { dateStyle: "short", timeStyle: "short" }).format(new Date(w.created_at));
+      head.append(n, t);
+      const p = document.createElement("p"); p.textContent = w.message;
+      card.append(head, p); box.append(card);
+    });
+  }
+  loadWishes().then(renderWishes);
+  $("wishForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = $("wName").value.trim(), message = $("wText").value.trim();
+    if (!name || !message) return;
+    const btn = e.submitter; if (btn) btn.disabled = true;
+    try {
+      await saveWish({ name, message });
+      $("wishForm").reset();
+      $("thanks").textContent = "شكراً! تهنئتك اتحفظت.";
+    } catch (err) {
+      $("thanks").textContent = "حصلت مشكلة، جرّب تاني.";
+    }
+    $("thanks").hidden = false;
+    renderWishes(await loadWishes());
+    if (btn) btn.disabled = false;
+  });
+
+  $("open").addEventListener("click", () => {
+    const cover = $("cover"), inside = $("inside");
+    cover.classList.add("out");
+    setTimeout(() => {
+      cover.hidden = true;
+      inside.hidden = false;
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => { inside.classList.remove("pre"); inside.focus({ preventScroll: true }); });
+    }, 450);
+  });
+</script>
+</body>
+</html>
